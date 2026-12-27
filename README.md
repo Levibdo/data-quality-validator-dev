@@ -55,8 +55,8 @@ Selecione vírgula como delimitador e ponto como separador decimal. Marque `nome
 No Linux Mint 22.2, use Git e escolha entre Python 3.12 com suporte a `venv` e Docker com BuildKit. Para clonar um repositório privado, é necessário ter acesso no GitHub. Se já houver uma cópia, abra a raiz do projeto.
 
 ```bash
-git clone https://github.com/Levibdo/data-quality-validator-portfolio.git
-cd data-quality-validator-portfolio
+git clone https://github.com/Levibdo/data-quality-validator-dev.git
+cd data-quality-validator-dev
 ```
 
 ### Ambiente virtual
@@ -77,14 +77,14 @@ Abra `http://127.0.0.1:8501`. Encerre com Ctrl+C. Em um novo terminal, ative a m
 Com o Docker ativo e a porta 8501 livre, execute na raiz do projeto.
 
 ```bash
-docker build -t data-quality-validator:portfolio .
-docker run --rm -p 127.0.0.1:8501:8501 data-quality-validator:portfolio
+docker build -t data-quality-validator:dev .
+docker run --rm -p 127.0.0.1:8501:8501 data-quality-validator:dev
 ```
 
 Abra o mesmo endereço. A imagem executa o Streamlit com usuário sem privilégios e contém apenas dependências de execução. Em uma rede com proxy TLS cuja autoridade já é confiável no Linux, substitua o comando de build pelo seguinte para montar temporariamente os certificados durante a instalação.
 
 ```bash
-docker build --secret id=ca_bundle,src=/etc/ssl/certs/ca-certificates.crt -t data-quality-validator:portfolio .
+docker build --secret id=ca_bundle,src=/etc/ssl/certs/ca-certificates.crt -t data-quality-validator:dev .
 ```
 
 ## Arquitetura e tecnologias
